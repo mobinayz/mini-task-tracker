@@ -1,0 +1,37 @@
+{% extends "tasks/base.html" %}
+{% block title %}فهرست فعالیت‌ها | کارراه{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">برنامه‌ریزی روزانه</p><h1>فعالیت‌های من</h1><p class="muted">کارهایت را ثبت کن و قدم‌به‌قدم پیش برو.</p></div>
+  <a class="button primary" href="{% url 'tasks:task_create' %}">+ ثبت فعالیت</a>
+</section>
+<div class="stats">
+  <div class="stat-card"><span>همه فعالیت‌ها</span><strong>{{ tasks|length }}</strong></div>
+  <div class="stat-card"><span>انجام‌شده</span><strong>{{ completed_count }}</strong><small>{{ pending_count }} فعالیت در انتظار انجام</small></div>
+</div>
+<section class="task-panel">
+  {% if tasks %}
+    <div class="task-list">
+      {% for task in tasks %}
+      <article class="task-row">
+        <div class="task-main">
+          <span class="status-dot {% if task.is_completed %}done{% endif %}"></span>
+          <div><a class="task-title {% if task.is_completed %}completed{% endif %}" href="{% url 'tasks:task_detail' task.pk %}">{{ task.title }}</a>
+            <p class="task-meta">موعد: {{ task.due_date|date:"Y/m/d" }} · ثبت: {{ task.created_at|date:"Y/m/d" }}</p>
+          </div>
+        </div>
+        <div class="task-actions">
+          <span class="status-label {% if task.is_completed %}done-label{% endif %}">{% if task.is_completed %}Completed{% else %}Pending{% endif %}</span>
+          <a href="{% url 'tasks:task_detail' task.pk %}" class="action-link">جزئیات</a>
+          <a href="{% url 'tasks:task_edit' task.pk %}" class="action-link">ویرایش</a>
+          <a href="{% url 'tasks:task_delete' task.pk %}" class="action-link danger-text">حذف</a>
+          <form method="post" action="{% url 'tasks:task_toggle' task.pk %}">{% csrf_token %}<button class="button small {% if task.is_completed %}secondary{% else %}success{% endif %}" type="submit">{% if task.is_completed %}انجام‌نشده{% else %}انجام شد{% endif %}</button></form>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><div class="empty-icon">✦</div><h2>هنوز فعالیتی ثبت نکرده‌ای</h2><p class="muted">اولین فعالیتت را اضافه کن تا اینجا نمایش داده شود.</p><a class="button primary" href="{% url 'tasks:task_create' %}">ثبت اولین فعالیت</a></div>
+  {% endif %}
+</section>
+{% endblock %}

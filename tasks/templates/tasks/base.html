@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}پیگیری فعالیت‌ها{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'tasks:task_list' %}">✓ کارراه</a>
+      <nav><a href="{% url 'tasks:task_list' %}">فهرست فعالیت‌ها</a><a href="{% url 'tasks:task_create' %}" class="nav-cta">+ فعالیت جدید</a></nav>
+    </div>
+  </header>
+  <main class="container main-content">
+    {% if messages %}
+      {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">سامانه ثبت و پیگیری فعالیت‌ها · ساخته‌شده با Django</footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends "tasks/base.html" %}
+{% block title %}تأیید حذف | کارراه{% endblock %}
+{% block content %}
+<section class="confirm-card">
+  <div class="warning-icon">!</div><p class="eyebrow">تأیید عملیات</p><h1>حذف این فعالیت؟</h1>
+  <p class="muted">آیا مطمئنی می‌خواهی فعالیت «<strong>{{ task.title }}</strong>» را حذف کنی؟ این عملیات قابل بازگشت نیست.</p>
+  <form method="post">{% csrf_token %}<div class="form-actions centered"><button class="button danger" type="submit">بله، حذف شود</button><a class="button secondary" href="{% url 'tasks:task_list' %}">انصراف</a></div></form>
+</section>
+{% endblock %}

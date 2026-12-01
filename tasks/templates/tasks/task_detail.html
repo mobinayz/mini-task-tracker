@@ -1,0 +1,11 @@
+{% extends "tasks/base.html" %}
+{% block title %}جزئیات فعالیت | کارراه{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">نمایش فعالیت</p><h1>جزئیات فعالیت</h1></div><a class="button secondary" href="{% url 'tasks:task_list' %}">بازگشت به فهرست</a></div>
+<section class="detail-card">
+  <div class="detail-top"><h2>{{ task.title }}</h2><span class="status-label {% if task.is_completed %}done-label{% endif %}">{% if task.is_completed %}Completed{% else %}Pending{% endif %}</span></div>
+  <div class="detail-field"><span>توضیحات</span><p>{{ task.description|default:"توضیحی ثبت نشده است."|linebreaksbr }}</p></div>
+  <div class="detail-grid"><div class="detail-field"><span>تاریخ ثبت</span><p>{{ task.created_at|date:"Y/m/d - H:i" }}</p></div><div class="detail-field"><span>تاریخ موعد</span><p>{{ task.due_date|date:"Y/m/d" }}</p></div></div>
+  <div class="form-actions"><a class="button primary" href="{% url 'tasks:task_edit' task.pk %}">ویرایش فعالیت</a><a class="button danger" href="{% url 'tasks:task_delete' task.pk %}">حذف فعالیت</a></div>
+</section>
+{% endblock %}
